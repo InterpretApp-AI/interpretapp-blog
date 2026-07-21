@@ -1,0 +1,68 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { LANGUAGES, USE_CASES, guideSlug, guideTitle } from '../../data/guides';
+
+const title = 'Live Translation Guides | Interpret AI';
+const description =
+	'Practical guides to real-time translation and live captions — by language and setting: church services, medical appointments, business meetings, live events, classrooms, and more.';
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<Header />
+
+		<main class="container--narrow hub">
+			<h1>Live Translation Guides</h1>
+			<p class="lede">
+				How to provide real-time translated captions and audio for any audience
+				— organized by setting and language. Every guide covers setup in under
+				five minutes with no interpreter booth, headsets, or apps.
+			</p>
+
+			{USE_CASES.map((useCase) => (
+				<section>
+					<h2>{useCase.label}</h2>
+					<p class="links">
+						{LANGUAGES.map((lang) => (
+							<a href={`/blog/guides/${guideSlug(useCase, lang)}/`}>
+								{guideTitle(useCase, lang).replace(` for ${useCase.label}`, '')}
+							</a>
+						))}
+					</p>
+				</section>
+			))}
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.hub {
+		padding: 3rem 1.5rem 4rem;
+	}
+	.lede {
+		font-size: 1.1rem;
+		color: var(--text-muted);
+	}
+	.links a {
+		display: inline-block;
+		background: var(--white);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		padding: 0.3rem 0.9rem;
+		margin: 0 0.4rem 0.6rem 0;
+		text-decoration: none;
+		color: var(--text);
+		font-size: 0.9rem;
+	}
+	.links a:hover {
+		border-color: var(--blue);
+		color: var(--blue);
+	}
+</style>

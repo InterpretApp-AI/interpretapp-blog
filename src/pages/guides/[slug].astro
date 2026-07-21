@@ -1,0 +1,199 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import {
+	LANGUAGES,
+	USE_CASES,
+	guideSlug,
+	guideTitle,
+	type GuideLanguage,
+	type GuideUseCase,
+} from '../../data/guides';
+
+export function getStaticPaths() {
+	return USE_CASES.flatMap((useCase) =>
+		LANGUAGES.map((lang) => ({
+			params: { slug: guideSlug(useCase, lang) },
+			props: { useCase, lang },
+		}))
+	);
+}
+
+interface Props {
+	useCase: GuideUseCase;
+	lang: GuideLanguage;
+}
+
+const { useCase, lang } = Astro.props;
+
+const title = guideTitle(useCase, lang);
+const description = `How to provide real-time ${lang.name} translation for ${useCase.label.toLowerCase()} — live captions and spoken translation with no interpreter booth, no headsets, and no app for the audience.`;
+
+const otherLanguages = LANGUAGES.filter((l) => l.slug !== lang.slug);
+const otherUseCases = USE_CASES.filter((u) => u.slug !== useCase.slug);
+
+const faqs = [
+	{
+		q: `How does live ${lang.name} translation work for ${useCase.label.toLowerCase()}?`,
+		a: `Interpret AI listens to the speaker, transcribes the speech in real time, and displays live translated captions in ${lang.name} (and any other languages listeners choose). Translation appears within seconds of the words being spoken.`,
+	},
+	...useCase.faqExtra,
+	{
+		q: `Which ${lang.name} variants are supported?`,
+		a: lang.nuance,
+	},
+	{
+		q: 'How much does it cost?',
+		a: 'Interpret AI has a free plan with monthly credits that renew automatically, and paid plans for regular use. Compared with professional interpretation at $45–150 per hour, a month of Interpret AI costs less than a single interpreted hour.',
+	},
+];
+
+const faqJsonLd = JSON.stringify({
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((f) => ({
+		'@type': 'Question',
+		name: f.q,
+		acceptedAnswer: { '@type': 'Answer', text: f.a },
+	})),
+});
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={`${title} | Interpret AI`} description={description} />
+		<script type="application/ld+json" set:html={faqJsonLd} />
+	</head>
+	<body>
+		<Header />
+
+		<main class="container--narrow guide">
+			<p class="crumbs">
+				<a href="/blog/guides/">Guides</a> · {useCase.label}
+			</p>
+			<h1>{title}</h1>
+			<p class="lede">{description}</p>
+
+			<h2>Why {lang.name} translation matters for {useCase.label.toLowerCase()}</h2>
+			<p>{lang.usCommunity} {lang.name} ({lang.nativeName}) is spoken by {lang.speakersWorldwide}.</p>
+			<p>{useCase.context}</p>
+			<p>{lang.nuance}</p>
+
+			<h2>How to set it up</h2>
+			<ol class="steps">
+				{useCase.workflow.map((step) => (
+					<li>
+						<strong>{step.title}.</strong> {step.body}
+					</li>
+				))}
+			</ol>
+
+			{useCase.caveat && <p class="caveat">{useCase.caveat}</p>}
+
+			<div class="cta">
+				<p>
+					Try it in the next five minutes: the free plan includes credits that
+					renew every month — enough to run a real {useCase.shortLabel} in
+					{' '}{lang.name} today.
+				</p>
+				<a class="cta-btn" href="https://interpretapp.ai">Start translating free →</a>
+			</div>
+
+			<h2>Frequently asked questions</h2>
+			{faqs.map((f) => (
+				<details>
+					<summary>{f.q}</summary>
+					<p>{f.a}</p>
+				</details>
+			))}
+
+			<h2>More languages for {useCase.label.toLowerCase()}</h2>
+			<p class="links">
+				{otherLanguages.map((l) => (
+					<a href={`/blog/guides/${guideSlug(useCase, l)}/`}>{l.name}</a>
+				))}
+			</p>
+
+			<h2>More ways to use live {lang.name} translation</h2>
+			<p class="links">
+				{otherUseCases.map((u) => (
+					<a href={`/blog/guides/${guideSlug(u, lang)}/`}>{u.label}</a>
+				))}
+			</p>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.guide {
+		padding: 3rem 1.5rem 4rem;
+	}
+	.crumbs {
+		font-size: 0.85rem;
+		color: var(--text-muted);
+	}
+	.crumbs a {
+		color: var(--blue);
+		text-decoration: none;
+	}
+	.lede {
+		font-size: 1.1rem;
+		color: var(--text-muted);
+	}
+	.steps li {
+		margin-bottom: 0.9rem;
+	}
+	.caveat {
+		background: var(--bg-2);
+		border-left: 4px solid var(--purple);
+		border-radius: 8px;
+		padding: 0.9rem 1.1rem;
+		font-size: 0.95rem;
+	}
+	.cta {
+		background: var(--gradient);
+		color: var(--white);
+		border-radius: var(--radius-card);
+		padding: 1.6rem 1.8rem;
+		margin: 2.2rem 0;
+		box-shadow: var(--shadow-lg);
+	}
+	.cta p {
+		margin-top: 0;
+	}
+	.cta-btn {
+		display: inline-block;
+		background: var(--white);
+		color: var(--blue);
+		font-weight: 600;
+		padding: 0.65rem 1.3rem;
+		border-radius: var(--radius-btn);
+		text-decoration: none;
+	}
+	details {
+		border-bottom: 1px solid var(--border);
+		padding: 0.6rem 0;
+	}
+	summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+	.links a {
+		display: inline-block;
+		background: var(--white);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		padding: 0.3rem 0.9rem;
+		margin: 0 0.4rem 0.6rem 0;
+		text-decoration: none;
+		color: var(--text);
+		font-size: 0.9rem;
+	}
+	.links a:hover {
+		border-color: var(--blue);
+		color: var(--blue);
+	}
+</style>
