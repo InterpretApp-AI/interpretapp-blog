@@ -260,7 +260,7 @@ export const USE_CASES: GuideUseCase[] = [
 		workflow: [
 			{
 				title: 'Start a session at the top of the meeting',
-				body: 'Run Interpret AI on the laptop in the room — or feed it a Google Meet or Teams link for remote calls. Pick the languages your attendees need.',
+				body: 'Run Interpret AI on the laptop in the room — for remote calls, run it on the computer playing the meeting audio. Pick the languages your attendees need.',
 			},
 			{
 				title: 'Everyone follows in their own language',
@@ -274,7 +274,7 @@ export const USE_CASES: GuideUseCase[] = [
 		faqExtra: [
 			{
 				q: 'Does it work with video calls?',
-				a: 'Yes — paste a Google Meet or Microsoft Teams link and Interpret AI transcribes and translates the meeting live.',
+				a: 'Yes — run Interpret AI on the computer in the call and it captions and translates what it hears, including remote participants coming through the speakers.',
 			},
 			{
 				q: 'How fast is the translation?',
@@ -292,7 +292,7 @@ export const USE_CASES: GuideUseCase[] = [
 		workflow: [
 			{
 				title: 'Create a broadcast room for the session',
-				body: 'Set up a room in Interpret AI and post the QR code on screens, badges, or programs. Attendees scan it and choose from dozens of languages.',
+				body: 'Set up a room in Interpret AI and post the QR code on screens, badges, or programs. Attendees scan it and choose from 70+ languages.',
 			},
 			{
 				title: 'Feed it the stage audio',
