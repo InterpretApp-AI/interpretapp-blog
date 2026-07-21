@@ -1,7 +1,7 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
-import Header from '../../components/Header.astro';
+import BaseHead from '../../../components/BaseHead.astro';
+import Footer from '../../../components/Footer.astro';
+import Header from '../../../components/Header.astro';
 import {
 	LANGUAGES,
 	USE_CASES,
@@ -9,7 +9,7 @@ import {
 	guideTitle,
 	type GuideLanguage,
 	type GuideUseCase,
-} from '../../data/guides';
+} from '../../../data/guides';
 
 export function getStaticPaths() {
 	return USE_CASES.flatMap((useCase) =>
