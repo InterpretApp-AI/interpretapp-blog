@@ -2,6 +2,8 @@
 title: "Real-Time Translation for Travelers — Understand Any Conversation Instantly"
 description: "Traveling somewhere you don't speak the language? Interpret AI translates live conversations in 70+ languages on your phone."
 heroImage: "../../assets/blog/hero-travelers.png"
+heroAlt: "Traveler holding a phone at a night-market food stall"
+category: "live-translation"
 pubDate: "Feb 10 2026"
 author: "Joseph Liba"
 ---

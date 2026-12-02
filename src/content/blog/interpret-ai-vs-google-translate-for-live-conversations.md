@@ -2,6 +2,8 @@
 title: "Interpret AI vs Google Translate for Live Conversations"
 description: "Google Translate handles text. Interpret AI handles live speech. Here's how they compare for real-time conversation translation."
 heroImage: "../../assets/blog/hero-vs-google.png"
+heroAlt: "Laptop showing an Interpret AI live transcript on a desk"
+category: "live-translation"
 pubDate: "Mar 01 2026"
 author: "Joseph Liba"
 ---

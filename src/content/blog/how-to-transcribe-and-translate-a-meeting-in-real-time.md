@@ -2,6 +2,8 @@
 title: "How to Transcribe and Translate a Meeting in Real Time"
 description: "Get a live transcript with speaker labels and instant translation during any meeting — then review it with synced audio playback."
 heroImage: "../../assets/blog/hero-meeting.png"
+heroAlt: "Laptop with Interpret AI open on a conference-room table"
+category: "meetings"
 pubDate: "Jan 05 2026"
 author: "Joseph Liba"
 ---

@@ -2,6 +2,8 @@
 title: "Why Interpret AI Stands Out in Live Transcription and Translation"
 description: "A head-to-head comparison of Interpret AI vs Otter.ai, Notta AI, and Limitless AI across six real-world use cases."
 heroImage: "../../assets/blog/hero-stands-out.png"
+heroAlt: "Laptop showing Interpret AI on a desk"
+category: "live-translation"
 pubDate: "Jan 08 2025"
 author: "Joseph Liba"
 ---

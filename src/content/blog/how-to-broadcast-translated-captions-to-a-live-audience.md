@@ -2,6 +2,8 @@
 title: "How to Broadcast Translated Captions to a Live Audience"
 description: "Set up live translated captions for your event in minutes — your audience picks their language and follows along on their phone."
 heroImage: "../../assets/blog/hero-broadcast.png"
+heroAlt: "Interpret AI broadcast session showing a live transcript with speaker labels"
+category: "churches-events"
 pubDate: "Feb 05 2026"
 author: "Joseph Liba"
 ---

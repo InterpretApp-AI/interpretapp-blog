@@ -2,6 +2,8 @@
 title: "How to Add Live Captions to Your Church Service"
 description: "A practical guide to providing real-time captions and translations for your congregation — making every service accessible to everyone."
 heroImage: "../../assets/blog/hero-churches.png"
+heroAlt: "Congregation seated in church pews, several people following along on phones"
+category: "churches-events"
 pubDate: "Mar 15 2026"
 author: "Joseph Liba"
 ---

@@ -1,5 +1,7 @@
 ---
 import BaseHead from '../../../components/BaseHead.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CtaBand from '../../../components/CtaBand.astro';
 import Footer from '../../../components/Footer.astro';
 import Header from '../../../components/Header.astro';
 import {
@@ -10,6 +12,8 @@ import {
 	type GuideLanguage,
 	type GuideUseCase,
 } from '../../../data/guides';
+import { GUIDE_IMAGES } from '../../../data/guideImages';
+import { BLOG_CRUMB, breadcrumbJsonLd, type Crumb } from '../../../lib/seo';
 
 export function getStaticPaths() {
 	return USE_CASES.flatMap((useCase) =>
@@ -49,7 +53,7 @@ const faqs = [
 	},
 ];
 
-const faqJsonLd = JSON.stringify({
+const faqJsonLd = ({
 	'@context': 'https://schema.org',
 	'@type': 'FAQPage',
 	mainEntity: faqs.map((f) => ({
@@ -58,69 +62,95 @@ const faqJsonLd = JSON.stringify({
 		acceptedAnswer: { '@type': 'Answer', text: f.a },
 	})),
 });
+const LANG_CODES: Record<string, string> = { spanish: 'es', chinese: 'zh', vietnamese: 'vi', tagalog: 'tl', korean: 'ko', arabic: 'ar', french: 'fr', portuguese: 'pt', russian: 'ru', 'haitian-creole': 'ht', ukrainian: 'uk', german: 'de' };
+const image = GUIDE_IMAGES[useCase.slug];
+const crumbs: Crumb[] = [
+	BLOG_CRUMB,
+	{ name: 'Guides', href: '/blog/guides/' },
+	{ name: useCase.label, href: `/blog/guides/#${useCase.slug}` },
+	{ name: lang.name, href: `/blog/guides/${guideSlug(useCase, lang)}/` },
+];
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`${title} | Interpret AI`} description={description} />
-		<script type="application/ld+json" set:html={faqJsonLd} />
+		<BaseHead
+			title={`${title} | Interpret AI`}
+			description={description}
+			image={image?.src}
+			imageAlt={image?.alt}
+			jsonLd={[faqJsonLd, breadcrumbJsonLd(crumbs)]}
+		/>
 	</head>
 	<body>
 		<Header />
 
-		<main class="container--narrow guide">
-			<p class="crumbs">
-				<a href="/blog/guides/">Guides</a> · {useCase.label}
-			</p>
-			<h1>{title}</h1>
-			<p class="lede">{description}</p>
+		<main id="main" class="container guide-wrap">
+			<article class="guide">
+				<Breadcrumbs items={crumbs} />
+				<header class="guide-head">
+					<h1>{title}</h1>
+					<p class="dek">{description}</p>
+				</header>
 
-			<h2>Why {lang.name} translation matters for {useCase.label.toLowerCase()}</h2>
-			<p>{lang.usCommunity} {lang.name} ({lang.nativeName}) is spoken by {lang.speakersWorldwide}.</p>
-			<p>{useCase.context}</p>
-			<p>{lang.nuance}</p>
+				<div class="prose">
+					<h2>Why {lang.name} translation matters for {useCase.label.toLowerCase()}</h2>
+					<p>{lang.usCommunity} {lang.name} (<span lang={LANG_CODES[lang.slug]}>{lang.nativeName}</span>) is spoken by {lang.speakersWorldwide}.</p>
+					<p>{useCase.context}</p>
+					<p>{lang.nuance}</p>
 
-			<h2>How to set it up</h2>
-			<ol class="steps">
-				{useCase.workflow.map((step) => (
-					<li>
-						<strong>{step.title}.</strong> {step.body}
-					</li>
-				))}
-			</ol>
+					<h2>How to set it up</h2>
+					<ol class="steps">
+						{useCase.workflow.map((step) => (
+							<li>
+								<strong>{step.title}.</strong> {step.body}
+							</li>
+						))}
+					</ol>
 
-			{useCase.caveat && <p class="caveat">{useCase.caveat}</p>}
+					{useCase.caveat && <p class="caveat">{useCase.caveat}</p>}
+				</div>
 
-			<div class="cta">
-				<p>
-					Try it in the next five minutes: the free plan includes credits that
-					renew every month — enough to run a real {useCase.shortLabel} in
-					{' '}{lang.name} today.
-				</p>
-				<a class="cta-btn" href="https://interpretapp.ai">Start translating free →</a>
-			</div>
+				<div class="inline-cta">
+					<p>
+						Try it in the next five minutes: the free plan includes credits that
+						renew every month — enough to run a real {useCase.shortLabel} in
+						{' '}{lang.name} today.
+					</p>
+					<a class="btn btn-primary" href="https://interpretapp.ai/signup">Start translating free</a>
+				</div>
 
-			<h2>Frequently asked questions</h2>
-			{faqs.map((f) => (
-				<details>
-					<summary>{f.q}</summary>
-					<p>{f.a}</p>
-				</details>
-			))}
+				<section class="faq" aria-labelledby="faq-title">
+					<h2 id="faq-title">Frequently asked questions</h2>
+					{faqs.map((f) => (
+						<details>
+							<summary>{f.q}</summary>
+							<p>{f.a}</p>
+						</details>
+					))}
+				</section>
 
-			<h2>More languages for {useCase.label.toLowerCase()}</h2>
-			<p class="links">
-				{otherLanguages.map((l) => (
-					<a href={`/blog/guides/${guideSlug(useCase, l)}/`}>{l.name}</a>
-				))}
-			</p>
+				<section class="more" aria-labelledby="more-langs">
+					<h2 id="more-langs">More languages for {useCase.label.toLowerCase()}</h2>
+					<ul class="chip-list">
+						{otherLanguages.map((l) => (
+							<li><a href={`/blog/guides/${guideSlug(useCase, l)}/`}>{l.name}</a></li>
+						))}
+					</ul>
+				</section>
 
-			<h2>More ways to use live {lang.name} translation</h2>
-			<p class="links">
-				{otherUseCases.map((u) => (
-					<a href={`/blog/guides/${guideSlug(u, lang)}/`}>{u.label}</a>
-				))}
-			</p>
+				<section class="more" aria-labelledby="more-uses">
+					<h2 id="more-uses">More ways to use live {lang.name} translation</h2>
+					<ul class="chip-list">
+						{otherUseCases.map((u) => (
+							<li><a href={`/blog/guides/${guideSlug(u, lang)}/`}>{u.label}</a></li>
+						))}
+					</ul>
+				</section>
+			</article>
+
+			<CtaBand />
 		</main>
 
 		<Footer />
@@ -128,72 +158,25 @@ const faqJsonLd = JSON.stringify({
 </html>
 
 <style>
-	.guide {
-		padding: 3rem 1.5rem 4rem;
-	}
-	.crumbs {
-		font-size: 0.85rem;
-		color: var(--text-muted);
-	}
-	.crumbs a {
-		color: var(--blue);
-		text-decoration: none;
-	}
-	.lede {
-		font-size: 1.1rem;
-		color: var(--text-muted);
-	}
-	.steps li {
-		margin-bottom: 0.9rem;
-	}
+	.guide-wrap { padding-top: 2rem; padding-bottom: 5rem; }
+	.guide { max-width: 46rem; margin: 0 0 4rem; }
+	.guide-head { margin: 1.5rem 0 2rem; }
+	h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.08; letter-spacing: -0.028em; margin: 0 0 1rem; text-wrap: balance; }
+	.dek { font-family: var(--serif); font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.5; color: var(--ink-2); margin: 0; }
+	.steps li { margin-bottom: 0.9rem; }
 	.caveat {
-		background: var(--bg-2);
-		border-left: 4px solid var(--purple);
-		border-radius: 8px;
-		padding: 0.9rem 1.1rem;
-		font-size: 0.95rem;
+		background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--lilac);
+		border-radius: 8px; padding: 0.9rem 1.1rem; font-size: 1rem;
 	}
-	.cta {
-		background: var(--gradient);
-		color: var(--white);
-		border-radius: var(--radius-card);
-		padding: 1.6rem 1.8rem;
-		margin: 2.2rem 0;
-		box-shadow: var(--shadow-lg);
+	.inline-cta {
+		background: var(--wash); border-radius: var(--r-panel); padding: 1.5rem 1.75rem; margin: 2.5rem 0;
+		display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;
 	}
-	.cta p {
-		margin-top: 0;
-	}
-	.cta-btn {
-		display: inline-block;
-		background: var(--white);
-		color: var(--blue);
-		font-weight: 600;
-		padding: 0.65rem 1.3rem;
-		border-radius: var(--radius-btn);
-		text-decoration: none;
-	}
-	details {
-		border-bottom: 1px solid var(--border);
-		padding: 0.6rem 0;
-	}
-	summary {
-		cursor: pointer;
-		font-weight: 600;
-	}
-	.links a {
-		display: inline-block;
-		background: var(--white);
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		padding: 0.3rem 0.9rem;
-		margin: 0 0.4rem 0.6rem 0;
-		text-decoration: none;
-		color: var(--text);
-		font-size: 0.9rem;
-	}
-	.links a:hover {
-		border-color: var(--blue);
-		color: var(--blue);
-	}
+	.inline-cta p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--ink); }
+	.faq h2, .more h2 { font-size: 1.5rem; margin: 2.75rem 0 1rem; }
+	details { border-top: 1px solid var(--rule); }
+	details:last-of-type { border-bottom: 1px solid var(--rule); }
+	summary { cursor: pointer; font-family: var(--sans); font-weight: 600; color: var(--ink); padding: 0.9rem 0; line-height: 1.4; }
+	summary:hover { color: var(--blue); }
+	details p { margin: 0 0 1rem; color: var(--ink-2); }
 </style>

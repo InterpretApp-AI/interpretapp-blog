@@ -1,0 +1,47 @@
+---
+// End-of-page call to action. The caption sample shows what listeners see.
+import { PRICING_URL, SIGNUP_URL } from '../consts';
+interface Props { heading?: string; text?: string }
+const {
+	heading = 'Try live translation at your next meeting or service',
+	text = 'Start a session, share the link, and everyone follows along with live captions in their own language. The free plan includes credits that renew every month.',
+} = Astro.props;
+---
+<section class="cta" aria-labelledby="cta-heading">
+	<div class="cta-copy">
+		<h2 id="cta-heading">{heading}</h2>
+		<p>{text}</p>
+		<div class="cta-actions">
+			<a class="btn btn-light" href={SIGNUP_URL}>Start free</a>
+			<a class="btn btn-ghost" href={PRICING_URL}>See pricing</a>
+		</div>
+	</div>
+	<figure class="caption-sample" aria-label="Example of live captions in English and Spanish">
+		<div class="cap-row">
+			<span class="cap-lang">EN</span>
+			<p>Welcome, everyone. We’ll get started in just a minute.</p>
+		</div>
+		<div class="cap-row cap-row--es" lang="es">
+			<span class="cap-lang">ES</span>
+			<p>Bienvenidos a todos. Empezaremos en un minuto.</p>
+		</div>
+		<figcaption>Sample caption, shown in each listener’s language</figcaption>
+	</figure>
+</section>
+<style>
+	.cta {
+		display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center;
+		background: var(--ink); color: #dfe6f1; border-radius: var(--r-panel);
+		padding: clamp(1.75rem, 4vw, 3rem);
+	}
+	.cta h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; margin: 0 0 0.75rem; border: 0; padding: 0; }
+	.cta p { margin: 0 0 1.5rem; font-size: 1.05rem; line-height: 1.6; max-width: 46ch; }
+	.cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+	.caption-sample { margin: 0; background: #0a1527; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.25rem 1.25rem 0.9rem; }
+	.cap-row { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.5rem; align-items: baseline; padding: 0.5rem 0; }
+	.cap-row p { margin: 0; font-family: var(--sans); font-size: 1.1rem; line-height: 1.4; color: #fff; max-width: none; }
+	.cap-row--es p { font-family: var(--serif); font-style: italic; color: #b9b8f2; }
+	.cap-lang { font-family: var(--sans); font-size: 0.75rem; font-weight: 600; color: #8ea0bd; border: 1px solid rgba(255,255,255,0.18); border-radius: 4px; text-align: center; padding: 0.05rem 0; }
+	.caption-sample figcaption { font-family: var(--sans); font-size: 0.8rem; color: #8ea0bd; margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.08); }
+	@media (max-width: 820px) { .cta { grid-template-columns: 1fr; gap: 1.75rem; } }
+</style>

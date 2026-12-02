@@ -2,6 +2,8 @@
 title: "Introducing the Interpret AI Desktop App — Transcribe Anything on Your Computer"
 description: "The new standalone desktop app for Mac and Windows captures audio from any application and transcribes it in real time."
 heroImage: "../../assets/blog/hero-desktop-app.png"
+heroAlt: "Interpret AI desktop app showing a transcript and its translation side by side"
+category: "product"
 pubDate: "Feb 20 2026"
 author: "Joseph Liba"
 ---
