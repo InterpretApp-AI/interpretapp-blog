@@ -1,41 +1,58 @@
 ---
 import BaseHead from '../../../components/BaseHead.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CtaBand from '../../../components/CtaBand.astro';
 import Footer from '../../../components/Footer.astro';
 import Header from '../../../components/Header.astro';
-import { LANGUAGES, USE_CASES, guideSlug, guideTitle } from '../../../data/guides';
+import { LANGUAGES, USE_CASES, guideSlug } from '../../../data/guides';
+import { BLOG_CRUMB, breadcrumbJsonLd, type Crumb } from '../../../lib/seo';
 
 const title = 'Live Translation Guides | Interpret AI';
 const description =
 	'Practical guides to real-time translation and live captions — by language and setting: church services, medical appointments, business meetings, live events, classrooms, and more.';
+const crumbs: Crumb[] = [BLOG_CRUMB, { name: 'Guides', href: '/blog/guides/' }];
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} jsonLd={[breadcrumbJsonLd(crumbs)]} />
 	</head>
 	<body>
 		<Header />
 
-		<main class="container--narrow hub">
-			<h1>Live Translation Guides</h1>
-			<p class="lede">
-				How to provide real-time translated captions and audio for any audience
-				— organized by setting and language. Every guide covers setup in under
-				five minutes with no interpreter booth, headsets, or apps.
-			</p>
+		<main id="main" class="container hub">
+			<Breadcrumbs items={crumbs} />
+			<header class="hub-head">
+				<h1>Live Translation Guides</h1>
+				<p class="dek">
+					How to provide real-time translated captions and audio for any audience
+					— organized by setting and language. Every guide covers setup in under
+					five minutes with no interpreter booth, headsets, or apps.
+				</p>
+				<nav class="jump" aria-label="Jump to a setting">
+					{USE_CASES.map((u) => <a href={`#${u.slug}`}>{u.label}</a>)}
+				</nav>
+			</header>
 
-			{USE_CASES.map((useCase) => (
-				<section>
-					<h2>{useCase.label}</h2>
-					<p class="links">
-						{LANGUAGES.map((lang) => (
-							<a href={`/blog/guides/${guideSlug(useCase, lang)}/`}>
-								{guideTitle(useCase, lang).replace(` for ${useCase.label}`, '')}
-							</a>
-						))}
-					</p>
-				</section>
-			))}
+			<div class="settings">
+				{USE_CASES.map((useCase) => (
+					<section id={useCase.slug} class="setting" aria-labelledby={`${useCase.slug}-title`}>
+						<h2 id={`${useCase.slug}-title`}>{useCase.label}</h2>
+						<ul class="lang-list">
+							{LANGUAGES.map((lang) => (
+								<li>
+									<a href={`/blog/guides/${guideSlug(useCase, lang)}/`}>
+										Live {lang.name} Translation
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				))}
+			</div>
+
+			<CtaBand />
 		</main>
 
 		<Footer />
@@ -43,26 +60,21 @@ const description =
 </html>
 
 <style>
-	.hub {
-		padding: 3rem 1.5rem 4rem;
+	.hub { padding-top: 2rem; padding-bottom: 5rem; }
+	.hub-head { margin: 1.5rem 0 3rem; max-width: 52rem; }
+	h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.04; letter-spacing: -0.032em; margin: 0 0 1rem; }
+	.dek { font-family: var(--serif); font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.5; color: var(--ink-2); margin: 0 0 1.75rem; max-width: 40em; }
+	.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.jump a {
+		font-family: var(--sans); font-size: 0.93rem; font-weight: 500; color: var(--ink);
+		background: #fff; border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.9rem; text-decoration: none;
 	}
-	.lede {
-		font-size: 1.1rem;
-		color: var(--text-muted);
-	}
-	.links a {
-		display: inline-block;
-		background: var(--white);
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		padding: 0.3rem 0.9rem;
-		margin: 0 0.4rem 0.6rem 0;
-		text-decoration: none;
-		color: var(--text);
-		font-size: 0.9rem;
-	}
-	.links a:hover {
-		border-color: var(--blue);
-		color: var(--blue);
-	}
+	.jump a:hover { border-color: var(--brand); color: var(--blue); }
+	.settings { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 3rem 2.5rem; margin-bottom: 4.5rem; }
+	.setting { scroll-margin-top: 90px; border-top: 3px solid var(--ink); padding-top: 1rem; }
+	.setting h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+	.lang-list { list-style: none; margin: 0; padding: 0; }
+	.lang-list a { display: block; padding: 0.5rem 0; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.98rem; color: var(--ink); text-decoration: none; }
+	.lang-list li:first-child a { border-top: 0; }
+	.lang-list a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 </style>

@@ -1,20 +1,21 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import { getSortedPosts, relatedPosts, type Post } from '../../lib/blog';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
+	const posts = await getSortedPosts();
 	return posts.map((post) => ({
 		params: { slug: post.id },
-		props: post,
+		props: { post, related: relatedPosts(post, posts) },
 	}));
 }
-type Props = CollectionEntry<'blog'>;
+interface Props { post: Post; related: Post[] }
 
-const post = Astro.props;
-const { Content } = await render(post);
+const { post, related } = Astro.props;
+const { Content, headings } = await render(post);
 ---
 
-<BlogPost {...post.data} body={post.body}>
+<BlogPost {...post.data} body={post.body} headings={headings} related={related}>
 	<Content />
 </BlogPost>

@@ -1,20 +1,40 @@
 // @ts-check
 
+import { readdirSync, readFileSync } from 'node:fs';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
+const SITE = 'https://interpretapp.ai';
+
+// lastmod for each post, read from frontmatter (updatedDate, else pubDate).
+const postDir = new URL('./src/content/blog/', import.meta.url);
+const lastmod = new Map(
+	readdirSync(postDir)
+		.filter((f) => /\.mdx?$/.test(f))
+		.map((f) => {
+			const src = readFileSync(new URL(f, postDir), 'utf8');
+			const date = (src.match(/^updatedDate:\s*"?([^"\n]+)"?/m) ?? src.match(/^pubDate:\s*"?([^"\n]+)"?/m))?.[1];
+			return [`${SITE}/blog/${f.replace(/\.mdx?$/, '')}/`, date ? new Date(date).toISOString() : undefined];
+		}),
+);
+
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://interpretapp.ai',
+	site: SITE,
 	base: '/blog',
 	integrations: [
 		mdx(),
-		// base:'/blog' + pages living under src/pages/blog/ double-prefixes
-		// generated URLs; collapse to the real public path.
 		sitemap({
+			// Leave out the root redirect (duplicates /blog/) and the unused
+			// starter About page, which is not reachable at /blog/about/.
+			filter: (page) => page !== `${SITE}/blog/` && !page.startsWith(`${SITE}/blog/about`),
+			// base:'/blog' + pages living under src/pages/blog/ double-prefixes
+			// generated URLs; collapse to the real public path.
 			serialize(item) {
 				item.url = item.url.replace('/blog/blog/', '/blog/');
+				const mod = lastmod.get(item.url);
+				if (mod) item.lastmod = mod;
 				return item;
 			},
 		}),
