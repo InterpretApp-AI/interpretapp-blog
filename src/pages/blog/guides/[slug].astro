@@ -13,6 +13,7 @@ import {
 	type GuideUseCase,
 } from '../../../data/guides';
 import { GUIDE_IMAGES } from '../../../data/guideImages';
+import { guideNote } from '../../../data/guideNotes';
 import { BLOG_CRUMB, breadcrumbJsonLd, type Crumb } from '../../../lib/seo';
 
 export function getStaticPaths() {
@@ -30,6 +31,9 @@ interface Props {
 }
 
 const { useCase, lang } = Astro.props;
+// Pairs without their own notes are near-copies of their siblings: keep them
+// reachable but out of the index (see src/data/guideNotes.ts).
+const note = guideNote(useCase.slug, lang.slug);
 
 const title = guideTitle(useCase, lang);
 const description = `How to provide real-time ${lang.name} translation for ${useCase.label.toLowerCase()} — live captions and spoken translation with no interpreter booth, no headsets, and no app for the audience.`;
@@ -81,6 +85,7 @@ const crumbs: Crumb[] = [
 			image={image?.src}
 			imageAlt={image?.alt}
 			jsonLd={[faqJsonLd, breadcrumbJsonLd(crumbs)]}
+			noindex={!note}
 		/>
 	</head>
 	<body>
@@ -99,6 +104,16 @@ const crumbs: Crumb[] = [
 					<p>{lang.usCommunity} {lang.name} (<span lang={LANG_CODES[lang.slug]}>{lang.nativeName}</span>) is spoken by {lang.speakersWorldwide}.</p>
 					<p>{useCase.context}</p>
 					<p>{lang.nuance}</p>
+					{note && (
+						<>
+							<h2>{note.heading}</h2>
+							{note.paragraphs.map((para) => <p>{para}</p>)}
+							<h3>Tips for {lang.name} {useCase.label.toLowerCase()}</h3>
+							<ul>
+								{note.tips.map((tip) => <li>{tip}</li>)}
+							</ul>
+						</>
+					)}
 
 					<h2>How to set it up</h2>
 					<ol class="steps">
