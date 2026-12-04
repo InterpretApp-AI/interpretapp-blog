@@ -1,0 +1,36 @@
+name: Dependabot auto-merge
+
+# Auto-merges Dependabot PRs for semver patch/minor updates only, and only
+# after the full CI (build + tests) has passed in this same run. The default
+# branch also requires the "ci" check, so GitHub's auto-merge waits for it too.
+# Major updates are never auto-merged.
+on: pull_request
+
+permissions: {}
+
+jobs:
+  ci:
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  automerge:
+    needs: ci
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Enable auto-merge (patch/minor only)
+        if: steps.meta.outputs.update-type == 'version-update:semver-patch' || steps.meta.outputs.update-type == 'version-update:semver-minor'
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,34 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    # Supply-chain guard: ignore versions published in the last 7 days
+    # (30 for majors) so malicious releases are usually caught and yanked first.
+    # Security updates are not delayed by cooldown.
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    # Supply-chain guard: ignore versions published in the last 7 days
+    # (30 for majors) so malicious releases are usually caught and yanked first.
+    # Security updates are not delayed by cooldown.
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
